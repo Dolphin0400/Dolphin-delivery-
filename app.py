@@ -4,6 +4,7 @@ from flask import Flask,request,redirect,url_for,render_template_string,flash,js
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager,UserMixin,login_user,logout_user,login_required
 from werkzeug.security import generate_password_hash,check_password_hash
+from sqlalchemy import text
 
 app=Flask(__name__)
 app.config["SECRET_KEY"]=os.environ.get("SECRET_KEY") or secrets.token_hex(32)
@@ -45,6 +46,15 @@ def page(title,body,**kw):
 @app.route("/google8a4af3f59aa20e8e.html")
 def google_site_verification():
  return "google-site-verification: google8a4af3f59aa20e8e.html\n", 200, {"Content-Type":"text/plain; charset=utf-8"}
+
+@app.route("/healthz")
+def healthz():
+ try:
+  db.session.execute(text("SELECT 1"))
+  return jsonify({"status":"ok","database":"connected","service":"Dolphin Delivery"}),200
+ except Exception:
+  app.logger.exception("Database health check failed")
+  return jsonify({"status":"error","database":"unavailable"}),503
 
 @app.route("/robots.txt")
 def robots():
