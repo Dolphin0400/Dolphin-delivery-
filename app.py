@@ -1,6 +1,6 @@
 import os,secrets,string
 from datetime import datetime,timezone
-from flask import Flask,request,redirect,url_for,render_template_string,flash
+from flask import Flask,request,redirect,url_for,render_template_string,flash,jsonify
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager,UserMixin,login_user,logout_user,login_required
 from werkzeug.security import generate_password_hash,check_password_hash
@@ -107,11 +107,21 @@ def login():
 @app.route("/logout")
 @login_required
 def logout(): logout_user(); return redirect("/")
+@app.route("/admin/export")
+@login_required
+def export_shipments():
+ data=[]
+ for s in Shipment.query.order_by(Shipment.id).all():
+  data.append({"id":s.id,"code":s.code,"sender":s.sender,"recipient":s.recipient,"origin":s.origin,"destination":s.destination,"description":s.description,"fee":s.fee,"status":s.status,"created":s.created.isoformat() if s.created else None,"events":[{"id":e.id,"status":e.status,"note":e.note,"created":e.created.isoformat() if e.created else None} for e in s.events]})
+ response=jsonify({"format":"dolphin-delivery-backup-v1","exported_at":datetime.now(timezone.utc).isoformat(),"shipments":data})
+ response.headers["Content-Disposition"]="attachment; filename=dolphin-shipments-backup.json"
+ return response
+
 @app.route("/admin")
 @login_required
 def admin():
  rows=Shipment.query.order_by(Shipment.created.desc()).all()
- return page("Dashboard","""<section class=panel><h1>Operations dashboard</h1><a class=btn href=/admin/new>Create shipment</a>{% for s in rows %}<div class=card><b>{{s.code}}</b> · {{s.recipient}} · <span class=pill>{{s.status}}</span><p>{{s.origin}} → {{s.destination}}</p><a href='/receipt/{{s.code}}'>Receipt</a> · <a href='/admin/update/{{s.id}}'>Update status</a></div>{% else %}<p>No shipments created yet.</p>{% endfor %}</section>""",rows=rows)
+ return page("Dashboard","""<section class=panel><h1>Operations dashboard</h1><a class=btn href=/admin/new>Create shipment</a> <a class=btn href=/admin/export>Download data backup</a>{% for s in rows %}<div class=card><b>{{s.code}}</b> · {{s.recipient}} · <span class=pill>{{s.status}}</span><p>{{s.origin}} → {{s.destination}}</p><a href='/receipt/{{s.code}}'>Receipt</a> · <a href='/admin/update/{{s.id}}'>Update status</a></div>{% else %}<p>No shipments created yet.</p>{% endfor %}</section>""",rows=rows)
 @app.route("/admin/new",methods=["GET","POST"])
 @login_required
 def create():
