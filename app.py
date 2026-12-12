@@ -39,6 +39,10 @@ BASE="""<!doctype html><html><head><meta charset=utf-8><meta name=viewport conte
 @media print{body{background:white}.receipt-wrap{margin:0 auto;border:0;box-shadow:none;border-radius:0}.receipt-actions,header,footer,.no-print{display:none!important}main{max-width:none;margin:0;padding:0}.receipt-top{-webkit-print-color-adjust:exact;print-color-adjust:exact}.receipt-code,.receipt-status,.receipt-foot{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body><header><a class=brand href='/'>🐬 DOLPHIN DELIVERY</a><nav class=nav><a href='/'>Home</a><a href='/track'>Track</a>{% if current_user.is_authenticated %}<a href='/admin'>Dashboard</a><a href='/logout'>Logout</a>{% else %}<a href='/login'>Admin</a>{% endif %}</nav></header><main>{% for m in get_flashed_messages() %}<p class=flash>{{m}}</p>{% endfor %}{{body|safe}}</main><footer>Dolphin Delivery · <a href='mailto:gabrielacamila6020@gmail.com'>gabrielacamila6020@gmail.com</a></footer></body></html>"""
 def page(title,body,**kw): return render_template_string(BASE,title=title,body=render_template_string(body,**kw),**kw)
+@app.route("/google8a4af3f59aa20e8e.html")
+def google_site_verification():
+ return "google-site-verification: google8a4af3f59aa20e8e.html\\n", 200, {"Content-Type":"text/plain; charset=utf-8"}
+
 @app.route("/robots.txt")
 def robots():
  return "User-agent: *\\nAllow: /\\nDisallow: /admin\\nDisallow: /login\\nDisallow: /logout\\nDisallow: /receipt/\\nSitemap: https://dolphin-delivery.onrender.com/sitemap.xml\\n", 200, {"Content-Type":"text/plain; charset=utf-8"}
