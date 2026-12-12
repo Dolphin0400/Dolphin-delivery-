@@ -76,7 +76,7 @@ def receipt(c):
   <div class=receipt-section-title>RECEIPT INFORMATION</div>
   <table class=receipt-table><tr><th>Receipt date</th><td>{{s.created.strftime('%d %B %Y, %H:%M UTC')}}</td></tr><tr><th>Document reference</th><td>{{s.code}}</td></tr></table>
  </div>
- <div class=receipt-foot><span><strong>DOLPHIN DELIVERY</strong><br>Shipment record — retain for your reference.</span><span>gabrielacamila6020@gmail.com</span></div>
+ <div class=receipt-foot><span><strong>DOLPHIN DELIVERY</strong><br>Shipment record — retain for your reference.</span><span><strong>Company location reference</strong><br>Ness County, Kansas, United States<br>38.61393, -99.62701<br><small>Geographic location only — not a mailing address.</small></span><span>gabrielacamila6020@gmail.com</span></div>
  </article>
  <div class=receipt-actions no-print><button onclick='window.print()'>Print / Save PDF</button><a class=btn href='/track?code={{s.code}}'>Track shipment</a></div>""",s=s)
 @app.route("/login",methods=["GET","POST"])
