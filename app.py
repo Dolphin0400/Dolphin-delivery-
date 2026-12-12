@@ -48,7 +48,11 @@ def robots():
  return "User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /login\nDisallow: /logout\nDisallow: /receipt/\nSitemap: https://dolphin-delivery.onrender.com/sitemap.xml\n", 200, {"Content-Type":"text/plain; charset=utf-8"}
 @app.route("/sitemap.xml")
 def sitemap():
- xml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://dolphin-delivery.onrender.com/</loc></url><url><loc>https://dolphin-delivery.onrender.com/track</loc></url></urlset>'
+ xml='''<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://dolphin-delivery.onrender.com/</loc></url>
+  <url><loc>https://dolphin-delivery.onrender.com/track</loc></url>
+</urlset>'''
  return xml, 200, {"Content-Type":"application/xml; charset=utf-8"}
 @app.route("/")
 def home(): return page("Home","""<section class=panel><p>YOUR PARCEL. OUR PROMISE.</p><h1>Every delivery has a story. Track yours.</h1><p>Dependable shipment coordination with clear tracking updates.</p><form action=/track><label>Tracking code</label><input name=code placeholder='DOLXXXXXXXXXX' required><button>Track shipment</button></form></section><div class=grid><div class=card><h3>Shipment updates</h3>Follow your parcel's progress.</div><div class=card><h3>Printable receipts</h3>Keep a record of each shipment.</div></div>""")
